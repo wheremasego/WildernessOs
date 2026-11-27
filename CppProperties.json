@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "includePath": [
+        "${workspaceRoot}/kernel/src",
+        "${workspaceRoot}/kernel/limine-protocol/include",
+        "${workspaceRoot}/kernel/freestanding-c-hdrs/include",
+        "${workspaceRoot}/kernel/freestanding-cxx-hdrs/include"
+      ],
+      "name": "Wilderness",
+      "compilerSwitches": "-std=gnu++20",
+      "intelliSenseMode": "linux-gcc-x64"
+    }
+  ]
+}
