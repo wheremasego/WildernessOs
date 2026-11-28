@@ -34,7 +34,7 @@ void* Allocator::AllocatePhysicalPage() {
 
 	static short currentRange{ 0 };
 
-	if (currentRange >= rangeList_.count) return nullptr;
+	if (currentRange >= rangeList_.count) Stop();
 
 	if (bumpPtr_ == nullptr) bumpPtr_ = (void*)rangeList_.ranges[currentRange].start;
 	CheckAndAlign(bumpPtr_);
@@ -42,7 +42,7 @@ void* Allocator::AllocatePhysicalPage() {
 	while (!CheckInRange(bumpPtr_, rangeList_.ranges[currentRange])) {
 		currentRange++;
 
-		if (currentRange >= rangeList_.count) return nullptr;
+		if (currentRange >= rangeList_.count) Stop();
 		
 		bumpPtr_ = (void*)rangeList_.ranges[currentRange].start;
 		CheckAndAlign(bumpPtr_);
