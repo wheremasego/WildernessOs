@@ -1,6 +1,8 @@
 #include "allocator.h"
+#include "utils.h"
 
 Allocator::Allocator(limine_memmap_response* memMapResponse) : memMapResponse_(memMapResponse) {
+	if (memMapResponse_ == nullptr) Stop();
 	ParseMemoryMap();
 };
 

@@ -1,8 +1,6 @@
 #include "text.h"
 
-void DrawAsciiCharacter(limine_framebuffer& frameBuffer, short xPos, short yPos, char character) {
-    if (xPos + 8 < frameBuffer.width or yPos + 8 < frameBuffer.height) return;
-
+void DrawAsciiCharacter(limine_framebuffer& frameBuffer, short xPos, short yPos, char character, uint64_t color) {
     const auto index = (unsigned char)character;
 
     if (index >= 128) return;
@@ -10,12 +8,12 @@ void DrawAsciiCharacter(limine_framebuffer& frameBuffer, short xPos, short yPos,
     const auto& glyph = ascii[index];
     for (size_t row = 0; row < 8; ++row) {
         for (size_t col = 0; col < 8; ++col) {
-            if (glyph[row] & (1u << col)) DrawPixle(frameBuffer, xPos + col, yPos + row, 0);
+            if (glyph[row] & (1u << col)) DrawPixle(frameBuffer, xPos + col, yPos + row, color);
         }
     }
 }
 
-void DrawAsciiText(limine_framebuffer& frameBuffer, size_t xPos, size_t yPos, const char* text) {
+void DrawAsciiText(limine_framebuffer& frameBuffer, size_t xPos, size_t yPos, const char* text, uint64_t color) {
     size_t x{ xPos }, y{ yPos };
 
     for (int i{ 0 }; text[i] != '\0'; i++) {
@@ -32,7 +30,7 @@ void DrawAsciiText(limine_framebuffer& frameBuffer, size_t xPos, size_t yPos, co
             continue;
         }
 
-        DrawAsciiCharacter(frameBuffer, 2 + 8 * x, 2 + y, text[i]);
+        DrawAsciiCharacter(frameBuffer, 2 + 8 * x, 2 + y, text[i], color);
         x++;
     }
 }
