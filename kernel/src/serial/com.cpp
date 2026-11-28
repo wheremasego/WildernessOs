@@ -46,5 +46,6 @@ void ComWriteAddress(uint64_t address) {
 
 		ComWriteChar(digits[digit]);
 	}
+	ComWriteChar('\n');
 }
 

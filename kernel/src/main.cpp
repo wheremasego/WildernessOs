@@ -2,7 +2,7 @@
 
 #include "utils.h"
 #include "serial/com.h"
-#include "memory/allocater.h"
+#include "memory/allocator.h"
 #include "render/screen.h"
 
 // ------------------------------------------------------------------------
@@ -68,8 +68,11 @@ extern "C" void KernelEntry() {
     // Initalize serial com
     InitCom();
 
-    Allocater{ memMapRequest.response };
-    Screen{ framebufferRequest.response };
+    Allocator allocator{ memMapRequest.response };
+
+    ComWriteAddress((uint64_t)allocator.AllocatePhysicalPage());
+
+    Screen screen{ framebufferRequest.response };
 
     Stop();
 }
