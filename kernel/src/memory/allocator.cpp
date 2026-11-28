@@ -51,5 +51,6 @@ void* Allocator::AllocatePhysicalPage() {
 	void* page{ bumpPtr_ };
 	bumpPtr_ = (void*)((uint64_t)bumpPtr_ + 4096);
 
+	if (!page) Stop();
 	return page;
 }
