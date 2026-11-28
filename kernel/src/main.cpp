@@ -43,6 +43,13 @@ static volatile limine_memmap_request memMapRequest = {
     .response = nullptr
 };
 
+[[gnu::used, gnu::section(".limine_requests")]]
+static volatile limine_hhdm_request hhdmRequest = {
+    .id = LIMINE_HHDM_REQUEST_ID,
+    .revision = 0,
+    .response = nullptr
+};
+
 [[gnu::used, gnu::section(".limine_requests_end")]]
 static volatile uint64_t requestEnd[] = LIMINE_REQUESTS_END_MARKER;
 
@@ -68,9 +75,13 @@ extern "C" void KernelEntry() {
     // Initalize serial com
     InitCom();
 
-    Allocator allocator{ memMapRequest.response };
+    Allocator allocator{ memMapRequest.response, hhdmRequest.response };
 
-    ComWriteAddress((uint64_t)allocator.AllocatePhysicalPage());
+    auto bla = (volatile uint64_t*)allocator.PhysicalPageVirtual(allocator.AllocatePhysicalPage());
+    ComWriteAddress((uint64_t)bla);
+
+    *bla = 0x77777;
+    ComWriteAddress(*bla);
 
     Screen screen{ framebufferRequest.response };
 

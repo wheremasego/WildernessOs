@@ -16,11 +16,13 @@ struct RangeList {
 
 class Allocator {
 public:
-	Allocator(limine_memmap_response* memMapResponse);
+	Allocator(limine_memmap_response* memMapResponse, limine_hhdm_response* hhdmResposne);
 	void* AllocatePhysicalPage();
+	void* PhysicalPageVirtual(void* page);
 
 private:
 	limine_memmap_response* memMapResponse_;
+	limine_hhdm_response* hhdmResposne_;
 	void* bumpPtr_{ nullptr };
 	RangeList rangeList_;
 

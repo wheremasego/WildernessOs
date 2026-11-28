@@ -1,8 +1,9 @@
 #include "allocator.h"
 #include "utils.h"
 
-Allocator::Allocator(limine_memmap_response* memMapResponse) : memMapResponse_(memMapResponse) {
-	if (memMapResponse_ == nullptr) Stop();
+Allocator::Allocator(limine_memmap_response* memMapResponse, limine_hhdm_response* hhdmResposne) : 
+	memMapResponse_(memMapResponse), hhdmResposne_(hhdmResposne){
+	if (memMapResponse_ == nullptr or hhdmResposne_ == nullptr) Stop();
 	ParseMemoryMap();
 };
 
@@ -52,5 +53,12 @@ void* Allocator::AllocatePhysicalPage() {
 	bumpPtr_ = (void*)((uint64_t)bumpPtr_ + 4096);
 
 	if (!page) Stop();
+
 	return page;
+}
+
+void* Allocator::PhysicalPageVirtual(void* page) {
+	auto virtualAddress = (uint64_t)page + hhdmResposne_->offset;
+
+	return (void*)virtualAddress;
 }
